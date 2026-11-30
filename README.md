@@ -63,6 +63,7 @@ Requer JDK 17+ e Android SDK (compileSdk 36). No Windows, use `gradlew.bat`.
 - **Compartilhar por Wi-Fi**: servidor HTTP embutido com interface web moderna. Faz download com streaming (HTTP Range), upload por arrastar e soltar e exige uma chave de acesso aleatória.
 - **Visualizadores internos**: imagens com zoom e deslize, vídeo e áudio (Media3/ExoPlayer) com playlist da pasta, **PDF** (PdfRenderer com zoom) e **editor de texto/código** com fonte monoespaçada, quebra de linha e salvar.
 - **Bloqueio do app** por biometria ou bloqueio de tela.
+- **Salvar no Orbit**: em qualquer app, use *Compartilhar › Salvar no Orbit* para escolher (ou criar) a pasta e salvar arquivos, fotos ou textos recebidos — com renomear, progresso e desfazer.
 - **Atalhos do ícone** (pressione e segure): Buscar, Limpeza, Cofre, Wi-Fi.
 
 ### Visual (Material 3 Expressive)

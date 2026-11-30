@@ -83,6 +83,7 @@ import com.orbitfiles.app.ui.screens.HomeScreen
 import com.orbitfiles.app.ui.screens.HomeViewModel
 import com.orbitfiles.app.ui.screens.LockScreen
 import com.orbitfiles.app.ui.screens.PermissionScreen
+import com.orbitfiles.app.ui.screens.SaveIncomingScreen
 import com.orbitfiles.app.ui.screens.SearchScreen
 import com.orbitfiles.app.ui.screens.SearchViewModel
 import com.orbitfiles.app.ui.screens.SettingsScreen
@@ -272,6 +273,17 @@ private fun MainUi(c: AppContainer, activity: MainActivity) {
                     }
                 }
             }
+        }
+    }
+    // "Salvar no Orbit": something was shared to us from another app.
+    val share = activity.pendingShare.value
+    if (share != null) {
+        Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
+            SaveIncomingScreen(
+                c, share,
+                onCancel = { activity.pendingShare.value = null },
+                onSaved = { dest -> activity.pendingShare.value = null; nav.openFolder(dest) },
+            )
         }
     }
     if (palette) CommandPalette(c, nav) { palette = false }

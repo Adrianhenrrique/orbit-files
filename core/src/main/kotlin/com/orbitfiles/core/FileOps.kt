@@ -69,6 +69,50 @@ object FileOps {
         else -> null
     }
 
+    /**
+     * Turns any external name (e.g. from another app) into a valid file name:
+     * forbidden/control characters become "_", and long names are shortened keeping the extension.
+     */
+    fun sanitizeName(raw: String, fallback: String = "arquivo"): String {
+        var n = raw.replace(invalidChars, "_").replace(Regex("\\p{Cntrl}"), "_").trim().trim('.').trim()
+        if (n.isEmpty() || n == "_") n = fallback
+        if (n.toByteArray().size > 200) {
+            val ext = FileCategory.extensionOf(n).take(10)
+            var base = if (ext.isEmpty()) n else n.dropLast(ext.length + 1)
+            val suffix = if (ext.isEmpty()) "" else ".$ext"
+            while (base.isNotEmpty() && (base + suffix).toByteArray().size > 200) base = base.dropLast(1)
+            n = base.ifEmpty { fallback } + suffix
+        }
+        return n
+    }
+
+    /** Writes a stream to [dst] atomically (via a hidden ".orbitpart" file). Returns bytes written. */
+    fun copyStream(input: java.io.InputStream, dst: File, token: CancelToken = CancelToken(), onBytes: (Long) -> Unit = {}): Long {
+        dst.parentFile?.mkdirs()
+        val partial = File(dst.parentFile, ".${dst.name}.orbitpart")
+        var total = 0L
+        try {
+            FileOutputStream(partial).use { out ->
+                val buf = ByteArray(BUFFER)
+                while (true) {
+                    token.throwIfCancelled()
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    out.write(buf, 0, n)
+                    total += n
+                    onBytes(n.toLong())
+                }
+                out.fd.sync()
+            }
+            if (dst.exists()) throw IOException("Já existe um item chamado \"${dst.name}\"")
+            if (!partial.renameTo(dst)) throw IOException("Falha ao salvar ${dst.name}")
+            return total
+        } catch (e: Throwable) {
+            partial.delete()
+            throw e
+        }
+    }
+
     /** "foto.jpg" -> "foto (1).jpg", "foto (2).jpg"... until it does not exist in [dir]. */
     fun uniqueName(dir: File, name: String): String {
         if (!File(dir, name).exists()) return name

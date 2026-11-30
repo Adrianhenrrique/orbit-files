@@ -54,6 +54,7 @@ data class AppSettings(
     val lanUpload: Boolean = true,
     val rememberFolderView: Boolean = true,
     val onboarded: Boolean = false,
+    val lastSaveDir: String? = null,
     val bookmarks: List<String> = emptyList(),
     val folderPrefs: Map<String, FolderPref> = emptyMap(),
 )
@@ -84,6 +85,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
         val lanUpload = booleanPreferencesKey("lan_upload")
         val rememberView = booleanPreferencesKey("remember_view")
         val onboarded = booleanPreferencesKey("onboarded")
+        val lastSaveDir = stringPreferencesKey("last_save_dir")
         val bookmarks = stringPreferencesKey("bookmarks")
         val folderPrefs = stringSetPreferencesKey("folder_prefs")
     }
@@ -116,6 +118,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
             lanUpload = p[K.lanUpload] ?: true,
             rememberFolderView = p[K.rememberView] ?: true,
             onboarded = p[K.onboarded] ?: false,
+            lastSaveDir = p[K.lastSaveDir],
             bookmarks = p[K.bookmarks]?.split('\n')?.filter { it.isNotBlank() } ?: emptyList(),
             folderPrefs = p[K.folderPrefs].orEmpty().mapNotNull(::decodeFolderPref).toMap(),
         ).also { _loaded.value = true }
@@ -155,6 +158,7 @@ class SettingsRepository(private val context: Context, scope: CoroutineScope) {
     suspend fun setLanUpload(v: Boolean) = edit { it[K.lanUpload] = v }
     suspend fun setRememberFolderView(v: Boolean) = edit { it[K.rememberView] = v }
     suspend fun setOnboarded(v: Boolean) = edit { it[K.onboarded] = v }
+    suspend fun setLastSaveDir(v: String) = edit { it[K.lastSaveDir] = v }
 
     /** Global default view (used for folders without a remembered preference). */
     suspend fun setDefaultView(sortBy: SortBy, ascending: Boolean, view: ViewMode) = edit {
