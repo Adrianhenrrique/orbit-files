@@ -268,8 +268,11 @@ private class PdfDoc(file: File) : AutoCloseable {
     val aspects: FloatArray = FloatArray(pageCount) { i -> renderer.openPage(i).use { it.height.toFloat() / it.width } }
 
     /** PdfRenderer allows only one open page at a time: serialize access. */
+    private var closed = false
+
     @Synchronized
     fun render(index: Int, widthPx: Int): Bitmap {
+        check(!closed) { "Documento fechado" }
         renderer.openPage(index).use { page ->
             val w = widthPx.coerceIn(200, 2400)
             val h = (w.toFloat() * page.height / page.width).toInt().coerceAtLeast(1)
@@ -281,7 +284,12 @@ private class PdfDoc(file: File) : AutoCloseable {
     }
 
     @Synchronized
-    override fun close() { runCatching { renderer.close() }; runCatching { pfd.close() } }
+    override fun close() {
+        if (closed) return
+        closed = true
+        runCatching { renderer.close() }
+        runCatching { pfd.close() }
+    }
 }
 
 @Composable
@@ -290,7 +298,10 @@ fun PdfViewer(nav: Navigator, file: File) {
     val doc by produceState<Result<PdfDoc>?>(null, file) {
         value = withContext(Dispatchers.IO) { runCatching { PdfDoc(file) } }
     }
-    DisposableEffect(doc) { onDispose { doc?.getOrNull()?.close() } }
+    // Capture the loaded document itself: reading the state inside onDispose would close the NEW
+    // document right after it finished loading (pages then spun forever).
+    val loadedDoc = doc?.getOrNull()
+    DisposableEffect(loadedDoc) { onDispose { loadedDoc?.close() } }
     var scale by remember { mutableFloatStateOf(1f) }
     var offsetX by remember { mutableFloatStateOf(0f) }
     val state = rememberTransformableState { zoom, pan, _ ->
@@ -322,15 +333,20 @@ fun PdfViewer(nav: Navigator, file: File) {
                         contentPadding = PaddingValues(12.dp),
                     ) {
                         items(pdf.pageCount) { i ->
-                            val bmp by produceState<Bitmap?>(null, i, widthPx) {
-                                value = withContext(Dispatchers.IO) { runCatching { pdf.render(i, (widthPx * 1.5f).toInt()) }.getOrNull() }
+                            val page by produceState<Result<Bitmap>?>(null, pdf, i, widthPx) {
+                                // Screen-width bitmaps keep memory low on long documents.
+                                value = withContext(Dispatchers.IO) { runCatching { pdf.render(i, widthPx.coerceAtMost(1600)) } }
                             }
                             val ratio = pdf.aspects.getOrElse(i) { 1.414f }
                             Surface(Modifier.fillMaxWidth().padding(vertical = 6.dp), shape = MaterialTheme.shapes.small, shadowElevation = 2.dp, color = Color.White) {
                                 Box(Modifier.fillMaxWidth().aspectRatio(1f / ratio), contentAlignment = Alignment.Center) {
-                                    val b = bmp
-                                    if (b != null) Image(b.asImageBitmap(), "Página ${i + 1}", Modifier.fillMaxSize())
-                                    else CircularProgressIndicator()
+                                    val r = page
+                                    val b = r?.getOrNull()
+                                    when {
+                                        b != null -> Image(b.asImageBitmap(), "Página ${i + 1}", Modifier.fillMaxSize())
+                                        r != null -> Text("Não foi possível mostrar esta página", color = Color.DarkGray, style = MaterialTheme.typography.bodySmall)
+                                        else -> CircularProgressIndicator()
+                                    }
                                 }
                             }
                             Text("${i + 1}", Modifier.fillMaxWidth().padding(bottom = 4.dp), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
