@@ -42,8 +42,8 @@ jobs:
         if: always()
         run: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/OrbitFiles-1.2.0.apk 2>/dev/null || true
-          cp app/build/outputs/apk/debug/app-debug.apk out/OrbitFiles-1.2.0-debug.apk 2>/dev/null || true
+          cp app/build/outputs/apk/release/app-release.apk out/OrbitFiles-1.2.1.apk 2>/dev/null || true
+          cp app/build/outputs/apk/debug/app-debug.apk out/OrbitFiles-1.2.1-debug.apk 2>/dev/null || true
           cp test.log build.log out/ 2>/dev/null || true
           echo "tests=${{ steps.tests.outcome }} build=${{ steps.build.outcome }} sha=${{ github.sha }} run=${{ github.run_number }}" > out/STATUS
 

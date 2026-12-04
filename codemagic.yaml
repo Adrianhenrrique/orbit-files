@@ -6,12 +6,21 @@ workflows:
     max_build_duration: 60
     environment:
       java: 17
+      # Chave fixa enviada em Codemagic > Settings > Code signing identities > Android keystores.
+      android_signing:
+        - orbit_keystore
     triggering:
       events:
         - push
       branch_patterns:
         - pattern: main
     scripts:
+      - name: Conferir chave de assinatura
+        script: |
+          if [ -z "$CM_KEYSTORE_PATH" ]; then
+            echo "ERRO: chave 'orbit_keystore' não encontrada. Envie orbit.jks em Settings > Code signing identities > Android keystores."
+            exit 1
+          fi
       - name: Testes do núcleo
         script: ./gradlew :core:test --console=plain
       - name: Compilar APKs
@@ -19,8 +28,8 @@ workflows:
       - name: Renomear APKs
         script: |
           mkdir -p out
-          cp app/build/outputs/apk/release/app-release.apk out/OrbitFiles-1.2.0.apk
-          cp app/build/outputs/apk/debug/app-debug.apk out/OrbitFiles-1.2.0-debug.apk
+          cp app/build/outputs/apk/release/app-release.apk out/OrbitFiles-1.2.1.apk
+          cp app/build/outputs/apk/debug/app-debug.apk out/OrbitFiles-1.2.1-debug.apk
     artifacts:
       - out/*.apk
       - app/build/outputs/mapping/release/mapping.txt

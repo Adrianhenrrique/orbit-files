@@ -14,27 +14,25 @@ android {
         applicationId = "com.orbitfiles.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.2.0"
+        versionCode = 5
+        versionName = "1.2.1"
         vectorDrawables { useSupportLibrary = true }
     }
 
+    // One fixed key for every build, so each new APK installs as an update of the previous one.
+    // The key never lives in the repository: it comes from Codemagic's "Android keystores"
+    // (CM_* variables) or from ORBIT_* variables on any other machine.
+    val signing = listOf("ORBIT_KEYSTORE", "CM_KEYSTORE_PATH").firstNotNullOfOrNull { System.getenv(it) }
+        ?.let { file(it) }?.takeIf { it.exists() }
+    fun env(vararg names: String) = names.firstNotNullOfOrNull { System.getenv(it) }
+
     signingConfigs {
-        // Release signing comes from environment variables (CI) or falls back to the debug key,
-        // so `assembleRelease` always produces an installable APK.
-        create("release") {
-            val ks = System.getenv("ORBIT_KEYSTORE")
-            if (ks != null && file(ks).exists()) {
-                storeFile = file(ks)
-                storePassword = System.getenv("ORBIT_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("ORBIT_KEY_ALIAS")
-                keyPassword = System.getenv("ORBIT_KEY_PASSWORD")
-            } else {
-                val debug = getByName("debug")
-                storeFile = debug.storeFile
-                storePassword = debug.storePassword
-                keyAlias = debug.keyAlias
-                keyPassword = debug.keyPassword
+        if (signing != null) {
+            create("orbit") {
+                storeFile = signing
+                storePassword = env("ORBIT_KEYSTORE_PASSWORD", "CM_KEYSTORE_PASSWORD")
+                keyAlias = env("ORBIT_KEY_ALIAS", "CM_KEY_ALIAS")
+                keyPassword = env("ORBIT_KEY_PASSWORD", "CM_KEY_PASSWORD")
             }
         }
     }
@@ -44,9 +42,10 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            signingConfig = signingConfigs.getByName("release")
+            signingConfig = if (signing != null) signingConfigs.getByName("orbit") else signingConfigs.getByName("debug")
         }
         debug {
+            if (signing != null) signingConfig = signingConfigs.getByName("orbit")
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
         }
