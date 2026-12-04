@@ -567,12 +567,12 @@ private fun Breadcrumbs(c: AppContainer, vm: BrowserViewModel, p: PaneState) {
                     color = if (last) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent,
                     border = if (last) null else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
                 ) {
-                    Row(Modifier.padding(horizontal = 12.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.padding(horizontal = 10.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                         if (i == 0) {
                             Icon(if (vol?.removable == true) Icons.Rounded.SdCard else Icons.Rounded.Smartphone, null, Modifier.size(16.dp))
                             Spacer(Modifier.width(6.dp))
                         }
-                        Text(label, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+                        Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1)
                     }
                 }
                 if (i == 0) DropdownMenu(volMenu, { volMenu = false }, shape = MaterialTheme.shapes.large) {
@@ -641,7 +641,7 @@ private fun PaneView(
                     )
                     viewMode == ViewMode.GRID -> {
                         val grid = rememberLazyGridState()
-                        LazyVerticalGrid(GridCells.Adaptive(112.dp), state = grid, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = 96.dp), modifier = Modifier.fillMaxSize()) {
+                        LazyVerticalGrid(GridCells.Adaptive(96.dp), state = grid, contentPadding = PaddingValues(start = 6.dp, end = 6.dp, bottom = 96.dp), modifier = Modifier.fillMaxSize()) {
                             items(p.visible, key = { it.path }) { e ->
                                 FileGridCell(e, e.path in p.selection, thumbnails, { onClick(e) }, { onLong(e) }, Modifier.animateItem())
                             }

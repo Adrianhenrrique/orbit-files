@@ -30,7 +30,7 @@ fun OrbitScreen(
     title: String,
     onBack: (() -> Unit)?,
     subtitle: String? = null,
-    large: Boolean = true,
+    large: Boolean = false,
     actions: @Composable RowScope.() -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},

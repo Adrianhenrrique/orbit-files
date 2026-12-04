@@ -184,19 +184,19 @@ fun FileRow(
     Row(
         modifier
             .fillMaxWidth()
-            .padding(horizontal = 10.dp, vertical = 2.dp)
+            .padding(horizontal = 6.dp, vertical = 1.dp)
             .clip(MaterialTheme.shapes.large)
             .background(bg)
             .bouncyClick(onLongClick = onLongClick, onClick = onClick)
-            .padding(horizontal = 10.dp, vertical = if (compact) 6.dp else 10.dp),
+            .padding(horizontal = 10.dp, vertical = if (compact) 4.dp else 7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        FileIcon(entry.file, entry.category, selected, if (compact) 38.dp else 46.dp, thumbnails)
-        Spacer(Modifier.width(14.dp))
+        FileIcon(entry.file, entry.category, selected, if (compact) 34.dp else 40.dp, thumbnails)
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(
                 entry.name,
-                style = MaterialTheme.typography.bodyLarge,
+                style = MaterialTheme.typography.bodyMedium,
                 maxLines = 1,
                 overflow = TextOverflow.MiddleEllipsis,
                 color = if (entry.hidden) MaterialTheme.colorScheme.onSurfaceVariant else MaterialTheme.colorScheme.onSurface,

@@ -67,7 +67,7 @@ fun ToolsScreen(c: AppContainer, nav: Navigator) {
     val history by c.ops.history.collectAsState()
     val lan by c.lan.state.collectAsState()
     LazyColumn(Modifier.fillMaxSize().statusBarsPadding(), contentPadding = PaddingValues(bottom = 120.dp)) {
-        item { Text("Ferramentas", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 8.dp)) }
+        item { Text("Ferramentas", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 4.dp)) }
         item {
             SectionHeader("Armazenamento")
             GroupCard(Modifier.padding(horizontal = 16.dp)) {
@@ -124,7 +124,7 @@ fun CollectionScreen(c: AppContainer, nav: Navigator, collection: SmartCollectio
         when {
             list == null -> Box(Modifier.fillMaxSize().padding(padding), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
             list.isEmpty() -> Box(Modifier.padding(padding)) { EmptyState(Icons.Rounded.FolderOff, "Nada por aqui", "Nenhum arquivo deste tipo foi encontrado.") }
-            media -> LazyVerticalGrid(GridCells.Adaptive(110.dp), contentPadding = padding, modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
+            media -> LazyVerticalGrid(GridCells.Adaptive(96.dp), contentPadding = padding, modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp)) {
                 items(list, key = { it.path }) { e ->
                     FileGridCell(e, false, settings.thumbnails, { FileOpener.open(context, nav, e.file, list.map { it.file }) }, { e.file.parentFile?.let(nav::openFolder) })
                 }

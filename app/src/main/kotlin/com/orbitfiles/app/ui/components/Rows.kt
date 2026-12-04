@@ -36,19 +36,19 @@ fun ListRow(
         Modifier
             .fillMaxWidth()
             .then(if (onClick != null && enabled) Modifier.clickable(onClick = onClick) else Modifier)
-            .padding(horizontal = 18.dp, vertical = 12.dp),
+            .padding(horizontal = 16.dp, vertical = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (icon != null) {
             Box(
-                Modifier.size(40.dp).background(iconTint.copy(alpha = 0.14f), RoundedCornerShape(14.dp)),
+                Modifier.size(34.dp).background(iconTint.copy(alpha = 0.14f), RoundedCornerShape(10.dp)),
                 contentAlignment = Alignment.Center,
-            ) { Icon(icon, null, tint = iconTint, modifier = Modifier.size(22.dp)) }
-            Spacer(Modifier.width(16.dp))
+            ) { Icon(icon, null, tint = iconTint, modifier = Modifier.size(19.dp)) }
+            Spacer(Modifier.width(14.dp))
         }
         Column(Modifier.weight(1f)) {
             Text(
-                title, style = MaterialTheme.typography.bodyLarge,
+                title, style = MaterialTheme.typography.bodyMedium,
                 color = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurface.copy(alpha = 0.4f),
             )
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

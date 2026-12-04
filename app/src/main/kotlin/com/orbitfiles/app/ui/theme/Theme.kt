@@ -37,7 +37,7 @@ val LocalIsDark = staticCompositionLocalOf { true }
 object Motion {
     /** Material 3 Expressive style springs. */
     fun <T> bouncy(reduce: Boolean): SpringSpec<T> =
-        if (reduce) spring(stiffness = Spring.StiffnessHigh) else spring(dampingRatio = 0.55f, stiffness = 420f)
+        if (reduce) spring(stiffness = Spring.StiffnessHigh) else spring(dampingRatio = 0.75f, stiffness = 600f)
     fun <T> smooth(reduce: Boolean): SpringSpec<T> =
         if (reduce) spring(stiffness = Spring.StiffnessHigh) else spring(dampingRatio = 0.85f, stiffness = Spring.StiffnessMediumLow)
 }
@@ -144,11 +144,11 @@ private fun schemeFromSeed(seed: Color, dark: Boolean, amoled: Boolean): ColorSc
 }
 
 private val OrbitShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(26.dp),
-    extraLarge = RoundedCornerShape(34.dp),
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(18.dp),
+    extraLarge = RoundedCornerShape(24.dp),
 )
 
 private fun orbitTypography(): Typography {

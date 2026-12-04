@@ -147,7 +147,7 @@ fun SearchScreen(c: AppContainer, vm: SearchViewModel, nav: Navigator) {
         nav.searchRequest?.let { vm.onTextChange(it); vm.schedule(); nav.searchRequest = null }
     }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        Text("Buscar", style = MaterialTheme.typography.displaySmall, modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 8.dp))
+        Text("Buscar", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.padding(start = 16.dp, top = 14.dp, bottom = 8.dp))
         OutlinedTextField(
             value = vm.text,
             onValueChange = vm::onTextChange,
@@ -156,7 +156,7 @@ fun SearchScreen(c: AppContainer, vm: SearchViewModel, nav: Navigator) {
             leadingIcon = { Icon(Icons.Rounded.Search, null) },
             trailingIcon = { if (vm.text.isNotEmpty()) IconButton(onClick = vm::clear) { Icon(Icons.Rounded.Close, "Limpar") } },
             singleLine = true,
-            shape = RoundedCornerShape(28.dp),
+            shape = RoundedCornerShape(16.dp),
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
             keyboardActions = KeyboardActions(onSearch = { keyboard?.hide(); vm.schedule() }),
         )

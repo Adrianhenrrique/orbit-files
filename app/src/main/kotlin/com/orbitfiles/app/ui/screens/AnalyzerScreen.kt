@@ -114,8 +114,8 @@ fun AnalyzerScreen(c: AppContainer, nav: Navigator, root: File) {
                 item {
                     val cats = r.byCategory.entries.sortedByDescending { it.value }
                     Surface(Modifier.fillMaxWidth().padding(horizontal = 16.dp), shape = MaterialTheme.shapes.extraLarge, color = MaterialTheme.colorScheme.surfaceContainer) {
-                        Row(Modifier.padding(20.dp), verticalAlignment = Alignment.CenterVertically) {
-                            SegmentRing(cats.map { RingSegment(it.value.toFloat(), CategoryColors.of(it.key, primary)) }, Modifier.size(140.dp)) {
+                        Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+                            SegmentRing(cats.map { RingSegment(it.value.toFloat(), CategoryColors.of(it.key, primary)) }, Modifier.size(108.dp)) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Text(Formatters.size(r.root.size), style = MaterialTheme.typography.titleLarge)
                                     Text("${r.totalFiles} arquivos", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
