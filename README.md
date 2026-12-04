@@ -31,7 +31,7 @@ Gerenciador de arquivos para Android, moderno e sem anúncios, feito em **Kotlin
 ```
 Requer JDK 17+ e Android SDK (compileSdk 36). No Windows, use `gradlew.bat`.
 
-> **Assinatura:** para que cada APK novo instale por cima do anterior, todos os builds precisam da mesma chave (`orbit.jks`). Ela **não fica no repositório**: no Codemagic é enviada em *Settings › Code signing identities › Android keystores* com o nome `orbit_keystore`; em outra máquina, defina `ORBIT_KEYSTORE`, `ORBIT_KEYSTORE_PASSWORD`, `ORBIT_KEY_ALIAS` e `ORBIT_KEY_PASSWORD`. Guarde a chave e a senha com cuidado: sem elas o Android recusa atualizações.
+> **Assinatura:** para que cada APK novo instale por cima do anterior, todos os builds precisam da mesma chave (`orbit.jks`). Ela **não fica no repositório**: no Codemagic é enviada em *Settings › Code signing identities › Android keystores* com o nome `orbit`; em outra máquina, defina `ORBIT_KEYSTORE`, `ORBIT_KEYSTORE_PASSWORD`, `ORBIT_KEY_ALIAS` e `ORBIT_KEY_PASSWORD`. Guarde a chave e a senha com cuidado: sem elas o Android recusa atualizações.
 
 ---
 

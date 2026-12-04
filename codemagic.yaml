@@ -8,7 +8,7 @@ workflows:
       java: 17
       # Chave fixa enviada em Codemagic > Settings > Code signing identities > Android keystores.
       android_signing:
-        - orbit_keystore
+        - orbit
     triggering:
       events:
         - push
@@ -18,7 +18,7 @@ workflows:
       - name: Conferir chave de assinatura
         script: |
           if [ -z "$CM_KEYSTORE_PATH" ]; then
-            echo "ERRO: chave 'orbit_keystore' não encontrada. Envie orbit.jks em Settings > Code signing identities > Android keystores."
+            echo "ERRO: chave "orbit" não encontrada. Envie orbit.jks em Settings > Code signing identities > Android keystores."
             exit 1
           fi
       - name: Testes do núcleo
